@@ -1,0 +1,486 @@
+@font-face {
+    font-family: "VK Sans Display";
+src: url("/fonts/VKSansDisplay-Regular.ttf") format("truetype");    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "VK Sans Display";
+    src: url("/fonts/VKSansDisplay-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "VK Sans Display";
+    src: url("/fonts/VKSansDisplay-Bold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+
+
+/* ================================
+   GLOBAL HEADER
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.site-header {
+    width: 100%;
+    height: 58px;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeef;
+
+    position: relative;
+    z-index: 100;
+
+    font-family: "VK Sans Display", Arial, Helvetica, sans-serif;
+}
+
+.header-main {
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    height: 66px;
+
+    padding: 0 20px;
+    margin-top: -8px;
+}
+
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: black;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 33px;
+  height: 44px;
+  background: url("../../../public/cato.png") center / contain no-repeat;
+}
+
+.brand-name {
+    margin-left: 0px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #303132;
+}
+/* NAVIGATION */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 20px;
+    height: 100%;
+    flex: 1;
+    white-space: nowrap;
+}
+
+.main-navigation > a {
+    display: inline-block;
+    padding: 8px 18px;
+    color: #33363b;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 999px;
+
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease;
+}
+
+.main-navigation > a:hover {
+    color: #1685e9;
+    background-color: rgba(22, 133, 233, 0.09);
+}
+
+.mail-count {
+    color: #1685e9;
+    font-weight: 600;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.notes-button {
+    border: 0;
+    background: #ddeaf9;
+    color: #444b54;
+    padding: 9px 13px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    cursor: pointer;
+
+    transition: background-color 140ms ease;
+}
+
+.notes-button:hover {
+    background: #e7edf5;
+}
+
+.user-avatar {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    background: #dce6f0;
+    color: #326da8;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* ================================
+   PROJECTS TRIGGER
+================================ */
+
+.projects-wrapper {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.projects-trigger {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    font-family: "VK Sans Display", Arial, Helvetica, sans-serif;
+    font-weight: 500;
+    background: #f0f2f5;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: #333840;
+    font-size: 14px;
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.projects-trigger:hover,
+.projects-trigger.active {
+    background: #e8f2fc;
+    color: #087de1;
+}
+
+.projects-trigger svg {
+    transition: transform 180ms ease;
+}
+
+.chevron-open {
+    transform: rotate(180deg);
+}
+
+/* ================================
+   FLOATING APPLICATION WINDOW
+================================ */
+
+.applications-menu {
+    position: absolute;
+    top: calc(100% - 2px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 510px;
+    padding: 22px 22px 16px;
+
+    background: #ffffff;
+    border: 1px solid rgba(30, 55, 85, 0.07);
+    border-radius: 11px;
+
+    box-shadow:
+        0 12px 35px rgba(35, 48, 65, 0.13),
+        0 3px 10px rgba(35, 48, 65, 0.055),
+        0 1px 2px rgba(35, 48, 65, 0.035);
+
+    animation: menu-appear 170ms ease-out;
+    transform-origin: top center;
+}
+
+@keyframes menu-appear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* ================================
+   APPLICATION SHORTCUTS
+================================ */
+
+.app-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 25px;
+}
+
+.app-shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    border: 0;
+    background: transparent;
+    padding: 3px 2px;
+    color: #363b42;
+    font-size: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.app-shortcut:hover {
+    background: #f3f7fc;
+}
+
+.app-shortcut-icon {
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* ================================
+   SERVICE COLUMNS
+================================ */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.service-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.service-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    padding: 6px 5px;
+
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+
+    color: #353b44;
+    font-family: inherit;
+    font-size: 11px;
+    text-align: left;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 130ms ease,
+        color 130ms ease;
+}
+
+.service-item svg {
+    flex-shrink: 0;
+    color: #3989ce;
+}
+
+.service-item:hover {
+    background: #edf5fd;
+    color: #087de1;
+}
+
+/* ================================
+   BOTTOM LINK
+================================ */
+
+.all-services {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+
+    width: 100%;
+    margin-top: 17px;
+    padding: 6px 3px;
+
+    background: transparent;
+    border: 0;
+
+    color: #42474e;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.all-services:hover {
+    color: #087de1;
+}
+
+.all-services span {
+    font-size: 16px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+    .main-navigation {
+        gap: 12px;
+    }
+
+    .main-navigation > a:nth-child(n+5) {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .header-main {
+        padding: 0 14px;
+        gap: 15px;
+    }
+
+    .main-navigation > a {
+        display: none;
+    }
+
+    .applications-menu {
+        position: fixed;
+        top: 72px;
+        left: 50%;
+        width: min(510px, calc(100vw - 20px));
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ================================
+   AUTHENTICATION BUTTONS
+================================ */
+
+.auth-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 15px;
+    border-radius: 7px;
+
+    font-family: VK Sans Display, Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: all 150ms ease;
+}
+
+.login-button {
+    color: #1685e9; 
+    background: #ffffff;
+}
+
+.login-button:hover {
+    background: #e1effc;
+}
+
+.register-button {
+    color: white;
+    background: #0076ff;
+}
+
+.register-button:hover {
+    background: #0875d1;
+}
+
+/* SETTINGS ICON */
+
+.settings-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #454b54;
+  padding: 8px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.settings-button:hover {
+  color: #087de1;
+}
+
+/* LOGGED-IN PROFILE */
+
+.profile-button {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    color: #1685e9;
+    background: #e8f2fc;
+    border-radius: 50%;
+
+    text-decoration: none;
+}
+
+.profile-button:hover {
+    background: #dceafa;
+}

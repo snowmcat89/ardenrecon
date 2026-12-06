@@ -1,0 +1,158 @@
+
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(35, 48, 65, 0.28);
+    backdrop-filter: blur(1px);
+
+    animation: welcome-overlay-appear 170ms ease-out;
+}
+
+.welcome-window {
+    position: relative;
+
+    width: 510px;
+    min-height: 650px;
+    min-width: 810px;
+    max-width: calc(100vw - 30px);
+    padding: 25px 22px 17px;
+
+    background: #ffffff;
+    border: 1px solid rgba(30, 55, 85, 0.07);
+    border-radius: 11px;
+
+    box-shadow:
+        0 12px 35px rgba(35, 48, 65, 0.13),
+        0 3px 10px rgba(35, 48, 65, 0.055),
+        0 1px 2px rgba(35, 48, 65, 0.035);
+
+    animation: welcome-window-appear 170ms ease-out;
+}
+
+@keyframes welcome-overlay-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes welcome-window-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+
+    border: 0;
+    background: transparent;
+
+    color: #929ba6;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.welcome-close:hover {
+    color: #087de1;
+}
+
+.welcome-heading {
+    padding: 5px 5px 19px;
+}
+
+.welcome-brand {
+    display: block;
+    margin-bottom: 17px;
+
+    color: #1685E9;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.welcome-heading h2 {
+    margin: 0 0 10px;
+
+    color: #303943;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.welcome-heading p {
+    max-width: 410px;
+    margin: 0;
+
+    color: #737d89;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.welcome-divider {
+    height: 1px;
+    background: rgba(30, 55, 85, 0.08);
+}
+
+.welcome-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 4px 0;
+}
+
+.welcome-footer > span {
+    color: #737d89;
+    font-size: 11px;
+}
+
+.welcome-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 15px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: #1685E9;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 130ms ease;
+}
+
+.welcome-primary:hover {
+    background: #087de1;
+}
+
+.welcome-primary span {
+    font-size: 15px;
+}
+
+@media (max-width: 550px) {
+    .welcome-window {
+        padding: 22px 17px 15px;
+    }
+
+    .welcome-footer {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}

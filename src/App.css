@@ -1,6 +1,34 @@
-html, body, #root {
+body {
+  margin: 0;
+  font-family: "VK Sans Display", Arial, Helvetica, sans-serif;
+}
+
+.site-header {
+  margin-top: 0;
+  padding-top: 4px;
+}
+
+/* Utility workspace layout */
+
+.workspace-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 58px);
+}
+
+.workspace-main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 28px;
+  color: #30343b;
+}
+
+/* Normal public pages */
+
+.public-main {
+  width: 100%;
+  max-width: none;
   margin: 0;
   padding: 0;
-  width: 100%;
-  min-height: 100%;
+  color: #30343b;
 }

@@ -1,0 +1,205 @@
+
+/* =================================
+   ARDENRECON - MAIL.RU STYLE SIDEBAR
+================================= */
+
+.app-sidebar {
+  width: 280px;
+  min-width: 280px;
+
+  height: calc(100vh - 58px);
+  position: sticky;
+  top: 58px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #f5f6f7;
+  border-right: 1px solid #dfe3e8;
+
+  padding: 20px 12px 12px;
+
+  z-index: 20;
+
+  transition:
+    width 0.22s ease,
+    min-width 0.22s ease;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.sidebar-navigation {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d5d9df transparent;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-label {
+  display: block;
+
+  padding: 13px 12px 10px;
+
+  color: #858d98;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.35px;
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* =================================
+   NAVIGATION LINKS
+================================= */
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 38px;
+
+  padding: 0 12px;
+
+  text-decoration: none;
+
+  color: #353a40;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+
+  border-radius: 6px;
+
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+  color: #555d67;
+  transition: color 140ms ease;
+}
+
+.sidebar-link:hover {
+  background: #e9ebee;
+  color: #20252b;
+}
+
+.sidebar-link:hover svg {
+  color: #303b4b;
+}
+
+/* Active item */
+
+.sidebar-link.active {
+  background: #e3e6ea;
+  color: #202b3c;
+  font-weight: 500;
+}
+
+.sidebar-link.active svg {
+  color: #276fc2;
+}
+
+/* =================================
+   SECTION SEPARATOR
+================================= */
+
+.sidebar-divider {
+  height: 1px;
+  background: #e1e4e8;
+  margin: 20px 8px 10px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+
+  border-top: 1px solid #e1e4e8;
+}
+
+.sidebar-collapse {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 38px;
+
+  padding: 0 12px;
+
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+
+  color: #646d78;
+  font-family: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.sidebar-collapse:hover {
+  background: #e9ebee;
+  color: #252a31;
+}
+
+.rotate-icon {
+  transform: rotate(180deg);
+}
+
+/* =================================
+   COLLAPSED MODE
+================================= */
+
+.app-sidebar.collapsed {
+  width: 68px;
+  min-width: 68px;
+  padding-left: 9px;
+  padding-right: 9px;
+}
+
+.app-sidebar.collapsed .sidebar-link,
+.app-sidebar.collapsed .sidebar-collapse {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.app-sidebar.collapsed .sidebar-divider {
+  margin-left: 3px;
+  margin-right: 3px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 800px) {
+  .app-sidebar {
+    width: 240px;
+    min-width: 240px;
+  }
+}
