@@ -1,0 +1,47 @@
+[
+  {
+    "id": "CVE-2021-44228",
+    "title": "Apache Log4j Remote Code Execution",
+    "description": "A vulnerability in Apache Log4j 2 allows remote code execution through crafted log messages.",
+    "severity": "Critical",
+    "cvss": 10.0,
+    "published": "2021-12-10",
+    "vendor": "Apache",
+    "product": "Log4j",
+    "affectedVersions": ["2.0-beta9", "2.14.1"],
+    "category": "Remote Code Execution",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+    ]
+  },
+  {
+    "id": "CVE-2023-34362",
+    "title": "MOVEit Transfer SQL Injection",
+    "description": "A SQL injection vulnerability in MOVEit Transfer could allow an unauthenticated attacker to gain access to the database.",
+    "severity": "Critical",
+    "cvss": 9.8,
+    "published": "2023-06-02",
+    "vendor": "Progress",
+    "product": "MOVEit Transfer",
+    "affectedVersions": ["2023.0.0"],
+    "category": "SQL Injection",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2023-34362"
+    ]
+  },
+  {
+    "id": "CVE-2024-3400",
+    "title": "PAN-OS Command Injection",
+    "description": "A command injection vulnerability affecting certain versions of Palo Alto Networks PAN-OS.",
+    "severity": "Critical",
+    "cvss": 10.0,
+    "published": "2024-04-12",
+    "vendor": "Palo Alto Networks",
+    "product": "PAN-OS",
+    "affectedVersions": ["11.0.2"],
+    "category": "Command Injection",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-3400"
+    ]
+  }
+]

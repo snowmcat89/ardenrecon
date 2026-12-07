@@ -5,16 +5,16 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header/Header.jsx";
 import Sidebar from "./components/Sidebar/Sidebar.jsx";
 import RouteProgress from "./components/RouteProgress/RouteProgress.jsx";
-
+import NotificationPopup from "./components/NotificationPopup/NotificationPopup.jsx";
 import Home from "./components/pages/home/Home.jsx";
 import About from "./components/pages/about/About.jsx";
 import Dashboard from "./components/pages/utilities/Dashboard.jsx";
-import CVE from "./components/pages/utilities/CVE.jsx";
-import Dork from "./components/pages/utilities/Dork.jsx";
-import Recon from "./components/pages/utilities/Recon.jsx";
-import Surface from "./components/pages/utilities/Surface.jsx";
-import Reports from "./components/pages/utilities/Reports.jsx";
-import Settings from "./components/pages/utilities/Settings.jsx";
+import CVE from "./components/pages/utilities/CVE";
+import Dork from "./components/pages/utilities/Dork";
+import Recon from "./components/pages/utilities/Recon";
+import Surface from "./components/pages/utilities/Surface";
+import Reports from "./components/pages/utilities/Reports";
+import Settings from "./components/pages/utilities/Settings";
 
 import "./App.css";
 
@@ -38,6 +38,7 @@ export default function App() {
     <>
       <RouteProgress />
       <Header />
+      <NotificationPopup />
 
       <div className={showSidebar ? "workspace-layout" : ""}>
 

@@ -199,8 +199,8 @@ export default function AuthModal({ isOpen, mode, onClose }) {
 
               <h1>
                 {isRegister
-                  ? "Create your ArdenReco account"
-                  : "Sign in to ArdenRecon"}
+                  ? "Create your «ArdenRecon» account"
+                  : "Sign in to «ArdenRecon»"}
               </h1>
 
               <form onSubmit={handleSubmit}>

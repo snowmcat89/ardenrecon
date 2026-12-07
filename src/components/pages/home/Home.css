@@ -418,3 +418,478 @@
   }
 
 }
+
+/* =========================================
+   ARDENRECON - EDITORIAL HOME SECTIONS
+   Original hero styles remain untouched.
+========================================= */
+
+
+/* INTRODUCTION */
+
+.home-intro {
+  width: 100%;
+  min-height: 330px;
+  padding: 75px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  text-align: center;
+}
+
+.intro-content {
+  max-width: 900px;
+}
+
+.intro-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0860f7;
+  margin-bottom: 20px;
+}
+
+.intro-content h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  color: #17171b;
+  margin: 0 0 22px;
+}
+
+.intro-content h2 span {
+  background: linear-gradient(
+    transparent 65%,
+    #ffe77a 65%
+  );
+}
+
+.intro-content p {
+  max-width: 760px;
+  margin: auto;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #62626a;
+}
+
+
+/* =========================================
+   FEATURE SECTIONS
+========================================= */
+
+.feature-section {
+  width: 100%;
+  min-height: 510px;
+  overflow: hidden;
+}
+
+.feature-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  min-height: 510px;
+  align-items: stretch;
+}
+
+/* IMAGE POSITION */
+
+.feature-image-side {
+  width: 100%;
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px;
+  overflow: hidden;
+}
+
+.feature-image {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.feature-image-side:hover .feature-image {
+  transform: scale(1.035);
+}
+
+/* REVERSE IMAGE AND TEXT */
+
+.feature-inner.image-right .feature-image-side {
+  order: 2;
+}
+
+.feature-inner.image-right .feature-text-side {
+  order: 1;
+}
+
+
+/* TEXT AREA */
+
+.feature-text-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 9%;
+}
+
+.feature-copy {
+  width: 100%;
+  max-width: 610px;
+  padding: 38px 40px;
+  border-radius: 5px;
+  position: relative;
+}
+
+/* NUMBER */
+
+.feature-number {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  opacity: 0.55;
+}
+
+/* EYEBROW */
+
+.feature-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 18px;
+}
+
+/* HEADINGS */
+
+.feature-copy h2 {
+  font-size: clamp(29px, 3.1vw, 43px);
+  line-height: 1.13;
+  letter-spacing: -1.5px;
+  font-weight: 750;
+  margin: 0 0 25px;
+}
+
+/* DESCRIPTIONS */
+
+.feature-copy p {
+  font-size: 16px;
+  line-height: 1.85;
+  margin: 0 0 28px;
+}
+
+/* HIGHLIGHTED TEXT */
+
+.feature-highlight {
+  padding: 16px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  border-left: 4px solid #0860f7;
+}
+
+
+/* =========================================
+   WHITE SECTION
+========================================= */
+
+.feature-white {
+  background: #f4f4f7;
+  color: #17171b;
+}
+
+.feature-white .feature-text-side {
+  background: #ffffff;
+}
+
+.feature-white .feature-copy {
+  background: #ffffff;
+}
+
+.feature-white .feature-eyebrow {
+  color: #0860f7;
+}
+
+.feature-white .feature-copy h2 {
+  color: #17171b;
+}
+
+.feature-white .feature-copy p {
+  color: #55555e;
+}
+
+.feature-white .feature-highlight {
+  background: #fff2b8;
+  color: #252525;
+}
+
+
+
+
+
+
+
+/* =========================================
+   FINAL SECTION
+========================================= */
+
+.home-final {
+  width: 100%;
+  margin-top: 40px;
+  padding: 50px 20px 42px;
+
+  background: #0860f7;
+  color: #ffffff;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border-radius: 15px 15px 0 0;
+}
+
+.final-image {
+  width: 110px;          /* change this to make the image bigger or smaller */
+  height: auto;
+  margin-bottom: 22px;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.2));
+}
+
+.final-content {
+  max-width: 520px;
+}
+
+.final-content h2 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  letter-spacing: -0.8px;
+}
+
+.final-content p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+}
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+  .feature-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-image-side {
+    min-height: 300px;
+    padding: 25px;
+    order: 1 !important;
+  }
+  .feature-image-side {
+  position: relative;
+  z-index: 2;
+}
+
+  .feature-image {
+    height: 280px;
+  }
+
+  .feature-text-side {
+    order: 2 !important;
+    padding: 30px 20px 50px;
+  }
+
+  .feature-copy {
+    max-width: 650px;
+    padding: 30px 25px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .home-intro {
+    padding: 55px 22px;
+  }
+
+  .intro-content p {
+    font-size: 14px;
+  }
+
+  .feature-copy {
+    padding: 24px 18px;
+  }
+
+  .feature-copy h2 {
+    font-size: 30px;
+  }
+
+  .feature-copy p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .feature-image {
+    height: 230px;
+  }
+
+  .feature-image-side {
+    min-height: 250px;
+  }
+
+}
+
+/* REMOVE TEXT CONTAINERS / EXTRA BACKGROUNDS */
+
+.feature-inner {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.feature-text-side {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  backdrop-filter: none !important;
+}
+
+.feature-copy {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Keep the highlight as simple text decoration */
+
+.feature-highlight {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0;
+} 
+
+
+/* ================================
+   ARDENRECON - FINAL COLOR SYSTEM
+================================ */
+
+/* SECTION BACKGROUNDS */
+
+.feature-blue {
+  background: #0860f7 !important;
+  color: white;
+}
+
+.feature-white {
+  background: #ffffff !important;
+  color: #1B1A1C;
+}
+
+.feature-black {
+  background: #1B1A1C !important;
+  color: white;
+}
+
+
+
+/* REMOVE INNER WINDOWS */
+
+.feature-inner,
+.feature-text-side,
+.feature-image-side,
+.feature-copy {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* ================================
+   EYEBROW DECORATIVE LINES
+================================ */
+
+.feature-eyebrow {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  padding: 3px 0;   /* gives the line a bit of room around the text */
+}
+
+.feature-eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 20px;                 /* line thickness */
+  transform: translateY(-50%);  /* centers the line on the text */
+  z-index: -1;
+}
+
+/* Image on the LEFT -> text on the right -> line goes to the RIGHT edge */
+.feature-inner.image-left .feature-eyebrow::before {
+  clip-path: inset(0 -100vmax 0 0);
+}
+
+/* Image on the RIGHT -> text on the left -> line goes to the LEFT edge */
+.feature-inner.image-right .feature-eyebrow::before {
+  clip-path: inset(0 0 0 -100vmax);
+}
+
+/* COLORS */
+.feature-blue .feature-eyebrow::before {
+  background: #eaff57;
+  box-shadow: 0 0 0 100vmax #eaff57;
+}
+
+.feature-black .feature-eyebrow::before {
+  background: #ff4084;
+  box-shadow: 0 0 0 100vmax #ff4084;
+}
+
+.feature-white .feature-eyebrow::before {
+  display: none;
+}
+
+/* Text colors so the label is readable on the line */
+.feature-blue .feature-eyebrow  { color: #17171b; }
+.feature-black .feature-eyebrow { color: #ffffff; }
+/* ================================
+   REMOVE HIGHLIGHT BOXES
+================================ */
+
+.feature-highlight {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Remove yellow text decoration */
+
+.intro-content h2 span,
+.feature-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Keep text readable */
+
+.feature-blue,
+.feature-black {
+  color: #ffffff;
+}
+
+.feature-white {
+  color: #1B1A1C;
+}
+
+
+

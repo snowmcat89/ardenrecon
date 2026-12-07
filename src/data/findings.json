@@ -1,0 +1,30 @@
+[
+  {
+    "id": "FND-001",
+    "cveId": "CVE-2021-44228",
+    "assetId": "AST-001",
+    "detectedAt": "2026-11-28",
+    "status": "Open"
+  },
+  {
+    "id": "FND-002",
+    "cveId": "CVE-2021-44228",
+    "assetId": "AST-002",
+    "detectedAt": "2026-11-28",
+    "status": "Open"
+  },
+  {
+    "id": "FND-003",
+    "cveId": "CVE-2023-34362",
+    "assetId": "AST-004",
+    "detectedAt": "2026-11-29",
+    "status": "Open"
+  },
+  {
+    "id": "FND-004",
+    "cveId": "CVE-2024-3400",
+    "assetId": "AST-005",
+    "detectedAt": "2026-11-30",
+    "status": "Under Review"
+  }
+]

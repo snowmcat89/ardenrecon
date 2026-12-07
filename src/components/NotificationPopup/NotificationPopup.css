@@ -1,0 +1,149 @@
+/* NOTIFICATION POPUP */
+.notification-popup {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 310px;
+  z-index: 9999;
+
+  animation: notification-enter 500ms
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.notification-popup.closing {
+  animation: notification-exit 300ms ease forwards;
+}
+
+/* BEAR */
+.notification-smallcat {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+
+  top: -48px;
+  right: 18px;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* CARD */
+.notification-card {
+  position: relative;
+  background: #0860f7;
+  color: #fff;
+  border-radius: 11px;
+
+  padding: 13px;
+  box-shadow: 0 8px 25px rgba(8, 96, 247, 0.2);
+
+  overflow: visible;
+}
+
+/* CLOSE BUTTON */
+.notification-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  width: 22px;
+  height: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #0860f7;
+  cursor: pointer;
+}
+
+/* CONTENT */
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 5px;
+}
+
+/* QR */
+.notification-qr-link {
+  display: block;
+  flex-shrink: 0;
+
+  width: 75px;
+  height: 75px;
+  padding: 5px;
+
+  background: #fff;
+  border-radius: 6px;
+}
+
+.notification-qr {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* TEXT */
+.notification-text {
+  flex: 1;
+  min-width: 0;
+  padding-right: 15px;
+}
+
+.notification-eyebrow {
+  display: block;
+  color: #dce9ff;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+
+.notification-text h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.notification-text p {
+  margin: 0;
+  color: #e4edff;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.notification-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* FOOTER */
+.notification-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 9px;
+  padding-top: 7px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: #d4e3ff;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}

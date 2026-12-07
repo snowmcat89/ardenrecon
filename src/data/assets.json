@@ -1,0 +1,42 @@
+[
+  {
+    "id": "AST-001",
+    "name": "WEB-PROD-01",
+    "type": "Server",
+    "operatingSystem": "Ubuntu 22.04",
+    "ip": "192.168.1.10",
+    "environment": "Production"
+  },
+  {
+    "id": "AST-002",
+    "name": "WEB-PROD-02",
+    "type": "Server",
+    "operatingSystem": "Ubuntu 22.04",
+    "ip": "192.168.1.11",
+    "environment": "Production"
+  },
+  {
+    "id": "AST-003",
+    "name": "FILE-SERVER-01",
+    "type": "Server",
+    "operatingSystem": "Windows Server 2022",
+    "ip": "192.168.1.20",
+    "environment": "Internal"
+  },
+  {
+    "id": "AST-004",
+    "name": "MOVEIT-GATEWAY",
+    "type": "Web Application",
+    "operatingSystem": "Windows Server",
+    "ip": "192.168.1.30",
+    "environment": "Production"
+  },
+  {
+    "id": "AST-005",
+    "name": "EDGE-FIREWALL-01",
+    "type": "Network Device",
+    "operatingSystem": "PAN-OS 11.0.2",
+    "ip": "192.168.1.1",
+    "environment": "Network"
+  }
+]

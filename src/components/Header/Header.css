@@ -434,6 +434,7 @@ body {
 .login-button {
     color: #1685e9; 
     background: #ffffff;
+    border: 1px solid #ffffff;
 }
 
 .login-button:hover {
@@ -443,6 +444,8 @@ body {
 .register-button {
     color: white;
     background: #0076ff;
+    border: 1px solid #00000028;
+
 }
 
 .register-button:hover {
