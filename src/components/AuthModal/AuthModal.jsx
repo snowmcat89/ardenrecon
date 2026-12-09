@@ -9,10 +9,21 @@ import {
   LockKeyhole,
   Smile
 } from "lucide-react";
+
 import "./AuthModal.css";
 import cato from "../../../public/cato.png";
 import cato2 from "../../../public/cato2.svg";
-export default function AuthModal({ isOpen, mode, onClose }) {
+
+import { registerUser, loginUser } from "../../utils/auth.js";
+import { useLanguage } from "../../i18n/LanguageContext.jsx";
+
+export default function AuthModal({
+  isOpen,
+  mode,
+  onClose,
+  onAuthenticated
+}) {
+  const { t } = useLanguage();
   const [currentMode, setCurrentMode] = useState(mode || "login");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -34,8 +45,12 @@ export default function AuthModal({ isOpen, mode, onClose }) {
   useEffect(() => {
     if (!isOpen) return;
 
+    const previousOverflow = document.body.style.overflow;
+
     const handleEscape = (event) => {
-      if (event.key === "Escape" && !loading) onClose();
+      if (event.key === "Escape" && !loading) {
+        onClose();
+      }
     };
 
     document.addEventListener("keydown", handleEscape);
@@ -43,7 +58,7 @@ export default function AuthModal({ isOpen, mode, onClose }) {
 
     return () => {
       document.removeEventListener("keydown", handleEscape);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen, loading, onClose]);
 
@@ -52,10 +67,13 @@ export default function AuthModal({ isOpen, mode, onClose }) {
   const isRegister = currentMode === "register";
 
   const updateField = (event) => {
-    setForm({
-      ...form,
-      [event.target.name]: event.target.value
-    });
+    const { name, value } = event.target;
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value
+    }));
+
     setMessage("");
   };
 
@@ -69,27 +87,51 @@ export default function AuthModal({ isOpen, mode, onClose }) {
     setMessage("");
 
     if (isRegister && form.password !== form.confirmPassword) {
-      setMessage("Passwords do not match.");
+      setMessage(t("Passwords do not match."));
       return;
     }
 
     setLoading(true);
 
-    // Temporary loading demonstration.
-    // Replace this section with your real authentication API later.
-    await new Promise((resolve) => setTimeout(resolve, 1400));
+    try {
+      let session;
 
-    setLoading(false);
-    setMessage(
-      "Authentication is not connected yet. Your form is ready for backend integration."
-    );
+      if (isRegister) {
+        session = await registerUser({
+          name: form.name,
+          email: form.email,
+          password: form.password,
+          remember: true
+        });
+      } else {
+        session = await loginUser({
+          email: form.email,
+          password: form.password,
+          remember
+        });
+      }
+
+      onAuthenticated?.(session);
+      onClose();
+    } catch (error) {
+      setMessage(
+        t(error.message || "Something went wrong. Please try again.")
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div
       className="auth-overlay"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget && !loading) onClose();
+        if (
+          event.target === event.currentTarget &&
+          !loading
+        ) {
+          onClose();
+        }
       }}
     >
       {loading ? (
@@ -99,119 +141,110 @@ export default function AuthModal({ isOpen, mode, onClose }) {
       ) : (
         <div className="auth-window">
 
-        {/* LEFT PANEL */}
-<section className={`auth-qr-panel ${isRegister ? "register-panel" : ""}`}>
+          {/* LEFT PANEL */}
+          <section
+            className={`auth-qr-panel ${
+              isRegister ? "register-panel" : ""
+            }`}
+          >
+            {isRegister ? (
+              <>
+                <div className="register-info">
+                  <div className="register-logo">
+                    <img src={cato2} alt="ArdenRecon" />
+                    <span>ID</span>
+                  </div>
 
-  {isRegister ? (
-    /* REGISTER LEFT PANEL */
-    <>
-      <div className="register-info">
-        <div className="register-logo">
-            <img src={cato2} alt="ArdenRecon" />
-            <span>ID</span>
-        </div>
+                  <div className="register-features">
+                    <div className="register-feature">
+                      <LockKeyhole size={29} />
+                      <p>
+                        {t("Secure access to your intelligence workspace")}
+                      </p>
+                    </div>
 
+                    <div className="register-feature">
+                      <ShieldCheck size={29} />
+                      <p>
+                        {t("Your data and investigations stay protected")}
+                      </p>
+                    </div>
 
-        <div className="register-features">
+                    <div className="register-feature">
+                      <Smile size={29} />
+                      <p>
+                        {t("Get started quickly with a simple registration")}
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
-          <div className="register-feature">
-            <LockKeyhole size={29} />
-            <p>
-              Secure access to your intelligence workspace
-            </p>
-          </div>
+                <a href="#about" className="register-learn-more">
+                  {t("Learn more about ArdenRecon")}
+                </a>
+              </>
+            ) : (
+              <>
+                <div className="auth-qr-content">
+                  <div className="auth-qr-code">
+                    <QRCodeSVG
+                      value="https://ardenrecon.example/quick-login"
+                      size={132}
+                      level="H"
+                      includeMargin={false}
+                    />
+                  </div>
 
-          <div className="register-feature">
-            <ShieldCheck size={29} />
-            <p>
-              Your data and investigations stay protected
-            </p>
-          </div>
+                  <h2>{t("Quick access with QR code")}</h2>
 
-          <div className="register-feature">
-            <Smile size={29} />
-            <p>
-              Get started quickly with a simple registration
-            </p>
-          </div>
+                  <p>
+                    {t("Scan this code with your device to access your ArdenRecon account.")}
+                  </p>
 
-        </div>
-      </div>
+                  <span className="auth-qr-note">
+                    {t("QR authentication will be enabled soon.")}
+                  </span>
+                </div>
 
-      <a href="#about" className="register-learn-more">
-        Learn more about ArdenRecon
-      </a>
-    </>
-  ) : (
-    /* LOGIN LEFT PANEL — KEEP THE QR CODE */
-    <>
-      <div className="auth-qr-content">
-
-        <div className="auth-qr-code">
-          <QRCodeSVG
-            value="https://ardenrecon.example/quick-login"
-            size={132}
-            level="H"
-            includeMargin={false}
-          />
-        </div>
-
-        <h2>Quick access with QR code</h2>
-
-        <p>
-          Scan this code with your device to access
-          your ArdenRecon account.
-        </p>
-
-        <span className="auth-qr-note">
-          QR authentication will be enabled soon.
-        </span>
-      </div>
-
-      <div className="auth-security-icon">
-        <ShieldCheck size={23} />
-      </div>
-    </>
-  )}
-
-</section>
+                <div className="auth-security-icon">
+                  <ShieldCheck size={23} />
+                </div>
+              </>
+            )}
+          </section>
 
           {/* RIGHT PANEL */}
           <section className="auth-form-panel">
-
             <button
               className="auth-close"
               onClick={onClose}
-              aria-label="Close authentication"
+              aria-label={t("Close authentication")}
+              type="button"
             >
               <X size={19} />
             </button>
 
             <div className="auth-form-content">
-
               <div className="auth-logo">
-                <img
-                  src={cato}
-                  alt="ArdenRecon"
-                  />
-                  <span>ArdenRecon</span>
+                <img src={cato} alt="ArdenRecon" />
+                <span>ArdenRecon</span>
               </div>
 
               <h1>
                 {isRegister
-                  ? "Create your «ArdenRecon» account"
-                  : "Sign in to «ArdenRecon»"}
+                  ? t("Create your «ArdenRecon» account")
+                  : t("Sign in to «ArdenRecon»")}
               </h1>
 
               <form onSubmit={handleSubmit}>
-
                 {isRegister && (
                   <input
                     type="text"
                     name="name"
-                    placeholder="Full name"
+                    placeholder={t("Full name")}
                     value={form.name}
                     onChange={updateField}
+                    autoComplete="name"
                     required
                   />
                 )}
@@ -219,9 +252,10 @@ export default function AuthModal({ isOpen, mode, onClose }) {
                 <input
                   type="email"
                   name="email"
-                  placeholder="Email address"
+                  placeholder={t("Email address")}
                   value={form.email}
                   onChange={updateField}
+                  autoComplete="email"
                   required
                 />
 
@@ -229,9 +263,12 @@ export default function AuthModal({ isOpen, mode, onClose }) {
                   <input
                     type={showPassword ? "text" : "password"}
                     name="password"
-                    placeholder="Password"
+                    placeholder={t("Password")}
                     value={form.password}
                     onChange={updateField}
+                    autoComplete={
+                      isRegister ? "new-password" : "current-password"
+                    }
                     required
                     minLength={8}
                   />
@@ -239,7 +276,7 @@ export default function AuthModal({ isOpen, mode, onClose }) {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label="Toggle password visibility"
+                    aria-label={t("Toggle password visibility")}
                   >
                     {showPassword ? (
                       <EyeOff size={17} />
@@ -253,9 +290,10 @@ export default function AuthModal({ isOpen, mode, onClose }) {
                   <input
                     type="password"
                     name="confirmPassword"
-                    placeholder="Confirm password"
+                    placeholder={t("Confirm password")}
                     value={form.confirmPassword}
                     onChange={updateField}
+                    autoComplete="new-password"
                     required
                     minLength={8}
                   />
@@ -270,50 +308,58 @@ export default function AuthModal({ isOpen, mode, onClose }) {
                         setRemember(event.target.checked)
                       }
                     />
-                    <span>Remember me</span>
+                    <span>{t("Remember me")}</span>
                   </label>
                 )}
 
                 {message && (
-                  <p className="auth-message">{message}</p>
+                  <p className="auth-message" role="alert">
+                    {message}
+                  </p>
                 )}
 
                 <button className="auth-submit" type="submit">
-                  {isRegister ? "Create account" : "Sign in"}
+                  {isRegister ? t("Create account") : t("Sign in")}
                 </button>
               </form>
 
               <div className="auth-divider">
                 <span></span>
-                <p>{isRegister ? "Already have an account?" : "New to ArdenRecon?"}</p>
+                <p>
+                  {isRegister
+                    ? t("Already have an account?")
+                    : t("New to ArdenRecon?")}
+                </p>
                 <span></span>
               </div>
 
               <button
                 className="auth-switch"
+                type="button"
                 onClick={() =>
                   switchMode(isRegister ? "login" : "register")
                 }
               >
-                {isRegister ? "Sign in" : "Create an account"}
+                {isRegister ? t("Sign in") : t("Create an account")}
               </button>
 
               {!isRegister && (
                 <button
                   className="auth-forgot"
+                  type="button"
                   onClick={() =>
-                    setMessage("Password recovery will be available soon.")
+                    setMessage(
+                      t("Password recovery will be available soon.")
+                    )
                   }
                 >
-                  Forgot password?
+                  {t("Forgot password?")}
                 </button>
               )}
 
               <p className="auth-terms">
-                By continuing, you agree to the ArdenRecon
-                Terms of Service and Privacy Policy.
+                {t("By continuing, you agree to the ArdenRecon Terms of Service and Privacy Policy.")}
               </p>
-
             </div>
           </section>
         </div>

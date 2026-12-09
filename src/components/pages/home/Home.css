@@ -811,56 +811,7 @@
   border: none !important;
 }
 
-/* ================================
-   EYEBROW DECORATIVE LINES
-================================ */
 
-.feature-eyebrow {
-  position: relative;
-  isolation: isolate;
-  z-index: 1;
-  padding: 3px 0;   /* gives the line a bit of room around the text */
-}
-
-.feature-eyebrow::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 20px;                 /* line thickness */
-  transform: translateY(-50%);  /* centers the line on the text */
-  z-index: -1;
-}
-
-/* Image on the LEFT -> text on the right -> line goes to the RIGHT edge */
-.feature-inner.image-left .feature-eyebrow::before {
-  clip-path: inset(0 -100vmax 0 0);
-}
-
-/* Image on the RIGHT -> text on the left -> line goes to the LEFT edge */
-.feature-inner.image-right .feature-eyebrow::before {
-  clip-path: inset(0 0 0 -100vmax);
-}
-
-/* COLORS */
-.feature-blue .feature-eyebrow::before {
-  background: #eaff57;
-  box-shadow: 0 0 0 100vmax #eaff57;
-}
-
-.feature-black .feature-eyebrow::before {
-  background: #ff4084;
-  box-shadow: 0 0 0 100vmax #ff4084;
-}
-
-.feature-white .feature-eyebrow::before {
-  display: none;
-}
-
-/* Text colors so the label is readable on the line */
-.feature-blue .feature-eyebrow  { color: #17171b; }
-.feature-black .feature-eyebrow { color: #ffffff; }
 /* ================================
    REMOVE HIGHLIGHT BOXES
 ================================ */
@@ -892,4 +843,67 @@
 }
 
 
+
+/* =========================================
+   FEATURE IMAGES - FULL BLEED
+========================================= */
+
+.feature-image-side {
+  position: relative;
+  min-height: 510px;
+  padding: 0 !important;
+  overflow: hidden;
+
+  display: block;
+}
+
+.feature-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.4s ease;
+}
+
+/* Subtle hover effect */
+
+.feature-image-side:hover .feature-image {
+  transform: scale(1.025);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 850px) {
+
+  .feature-image-side {
+    min-height: 300px;
+    height: 300px;
+    padding: 0 !important;
+  }
+
+  .feature-image {
+    width: 100%;
+    height: 100%;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .feature-image-side {
+    min-height: 250px;
+    height: 250px;
+  }
+
+}
 

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import "./Sidebar.css";
+import { useLanguage } from "../../i18n/LanguageContext.jsx";
 
 const mainLinks = [
   {
@@ -61,6 +62,8 @@ export default function Sidebar({
   collapsed = false,
   setCollapsed = () => {}
 }) {
+  const { t } = useLanguage();
+
   return (
     <aside className={`app-sidebar ${collapsed ? "collapsed" : ""}`}>
 
@@ -68,7 +71,7 @@ export default function Sidebar({
 
         <section className="sidebar-section">
           {!collapsed && (
-            <span className="sidebar-label">WORKSPACE</span>
+            <span className="sidebar-label">{t("WORKSPACE")}</span>
           )}
 
           <nav className="sidebar-links">
@@ -80,10 +83,10 @@ export default function Sidebar({
                 className={({ isActive }) =>
                   `sidebar-link ${isActive ? "active" : ""}`
                 }
-                title={collapsed ? name : undefined}
+                title={collapsed ? t(name) : undefined}
               >
                 <Icon size={18} strokeWidth={1.8} />
-                {!collapsed && <span>{name}</span>}
+                {!collapsed && <span>{t(name)}</span>}
               </NavLink>
             ))}
           </nav>
@@ -93,7 +96,7 @@ export default function Sidebar({
 
         <section className="sidebar-section">
           {!collapsed && (
-            <span className="sidebar-label">MANAGEMENT</span>
+            <span className="sidebar-label">{t("MANAGEMENT")}</span>
           )}
 
           <nav className="sidebar-links">
@@ -104,10 +107,10 @@ export default function Sidebar({
                 className={({ isActive }) =>
                   `sidebar-link ${isActive ? "active" : ""}`
                 }
-                title={collapsed ? name : undefined}
+                title={collapsed ? t(name) : undefined}
               >
                 <Icon size={18} strokeWidth={1.8} />
-                {!collapsed && <span>{name}</span>}
+                {!collapsed && <span>{t(name)}</span>}
               </NavLink>
             ))}
           </nav>
@@ -119,14 +122,14 @@ export default function Sidebar({
         <button
           className="sidebar-collapse"
           onClick={() => setCollapsed(!collapsed)}
-          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={t(collapsed ? "Expand sidebar" : "Collapse sidebar")}
           type="button"
         >
           <ChevronLeft
             size={18}
             className={collapsed ? "rotate-icon" : ""}
           />
-          {!collapsed && <span>Collapse sidebar</span>}
+          {!collapsed && <span>{t("Collapse sidebar")}</span>}
         </button>
       </div>
 

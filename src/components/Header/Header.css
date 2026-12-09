@@ -324,6 +324,7 @@ body {
     font-family: inherit;
     font-size: 11px;
     text-align: left;
+    text-decoration: none;
     white-space: nowrap;
 
     cursor: pointer;
@@ -473,6 +474,9 @@ body {
 .profile-button {
     width: 34px;
     height: 34px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
 
     display: grid;
     place-items: center;
@@ -486,4 +490,315 @@ body {
 
 .profile-button:hover {
     background: #dceafa;
+}
+
+.profile-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.profile-menu-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-menu {
+    position: absolute;
+    top: calc(100% + 11px);
+    right: 0;
+    z-index: 120;
+    width: min(320px, calc(100vw - 24px));
+    max-height: min(78vh, 680px);
+    overflow-y: auto;
+    padding: 18px 16px 14px;
+    color: #333840;
+    background: #fff;
+    border: 1px solid rgba(30, 55, 85, 0.07);
+    border-radius: 11px;
+    box-shadow:
+        0 12px 35px rgba(35, 48, 65, 0.13),
+        0 3px 10px rgba(35, 48, 65, 0.055),
+        0 1px 2px rgba(35, 48, 65, 0.035);
+    animation: profile-menu-appear 180ms cubic-bezier(0.2, 0.75, 0.3, 1);
+    transform-origin: top right;
+}
+
+@keyframes profile-menu-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.profile-menu-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 62px;
+    padding: 9px 10px;
+    color: #49366f;
+    background: #faf8ff;
+    border: 1px solid rgba(139, 92, 246, 0.38);
+    border-radius: 8px;
+    text-align: left;
+    text-decoration: none;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+.profile-menu-user:hover,
+.profile-menu-user:focus-visible {
+    color: #5530a0;
+    background: #f3edff;
+    border-color: #8b5cf6;
+    box-shadow: 0 3px 10px rgba(139, 92, 246, 0.14);
+    transform: translateY(-1px);
+}
+
+.profile-menu-user:focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+}
+
+.profile-menu-user img {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    outline: 2px solid #8b5cf6;
+    outline-offset: 3px;
+}
+
+.profile-menu-identity {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.profile-menu-user strong {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    overflow: hidden;
+    color: #30343b;
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-menu-user .profile-menu-email {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: #8a929d;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-menu-name svg {
+    flex: 0 0 auto;
+    color: #8b5cf6;
+}
+
+.profile-menu-arrow {
+    flex: 0 0 auto;
+    color: #8b5cf6;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.profile-menu-user:hover .profile-menu-arrow,
+.profile-menu-user:focus-visible .profile-menu-arrow {
+    color: #6537c1;
+    transform: translateX(3px);
+}
+
+.profile-menu-links {
+    display: grid;
+    gap: 2px;
+    margin: 12px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eceef1;
+}
+
+.profile-menu-links a,
+.profile-menu-links button {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px;
+    color: #454b54;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 11px;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.profile-menu-links a:hover,
+.profile-menu-links button:hover {
+    color: #087de1;
+    background: #f2f6fb;
+}
+
+.profile-menu-links svg {
+    flex: 0 0 auto;
+    color: #7d8794;
+}
+
+.profile-language {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 46px;
+    padding: 8px 2px;
+    border-bottom: 1px solid #eceef1;
+}
+
+.profile-language-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #596270;
+    font-size: 11px;
+}
+
+.profile-language-label svg {
+    color: #8b5cf6;
+}
+
+.profile-language-options {
+    display: flex;
+    gap: 3px;
+    padding: 3px;
+    background: #f3f5f8;
+    border: 1px solid #e4e8ee;
+    border-radius: 8px;
+}
+
+.profile-language-options button {
+    min-width: 39px;
+    min-height: 27px;
+    padding: 0 8px;
+    color: #667180;
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        color 160ms ease,
+        background-color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease;
+}
+
+.profile-language-options button:hover {
+    color: #5530a0;
+    background: #ebe4fb;
+}
+
+.profile-language-options button.active {
+    color: #fff;
+    background: #0877ed;
+    box-shadow: 0 2px 6px rgba(8, 119, 237, 0.25);
+}
+
+.profile-language-options button:active {
+    transform: scale(0.96);
+}
+
+.profile-language-options button:focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+}
+
+.profile-theme-title {
+    display: block;
+    margin: 0 0 7px 8px;
+    color: #8a929d;
+    font-size: 10px;
+}
+
+.profile-theme-choice {
+    display: flex;
+    min-height: 34px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 8px;
+    color: #454b54;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.profile-theme-choice:hover {
+    background: #f2f6fb;
+}
+
+.profile-theme-choice input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: #0860f7;
+}
+
+.profile-theme-choice svg {
+    color: #7d8794;
+}
+
+.notes-image-placeholder {
+    display: block;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.notes-image-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+
+
+
+.profile-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 100%;
 }

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "DRK-001",
+    "name": "Public PDF documents",
+    "category": "Documents",
+    "description": "Find publicly indexed PDF documents on a domain you are authorized to assess.",
+    "query": "site:example.com filetype:pdf",
+    "operator": "filetype:",
+    "risk": "Low",
+    "updated": "2026-11-28",
+    "tags": [
+      "PDF",
+      "Documents"
+    ]
+  },
+  {
+    "id": "DRK-002",
+    "name": "Public DOCX documents",
+    "category": "Documents",
+    "description": "Locate indexed Word documents published on an organization's public website.",
+    "query": "site:example.com filetype:docx",
+    "operator": "filetype:",
+    "risk": "Low",
+    "updated": "2026-11-24",
+    "tags": [
+      "DOCX",
+      "Documents"
+    ]
+  },
+  {
+    "id": "DRK-003",
+    "name": "Public CSV resources",
+    "category": "Documents",
+    "description": "Discover public CSV datasets and downloadable resources.",
+    "query": "site:example.com filetype:csv",
+    "operator": "filetype:",
+    "risk": "Low",
+    "updated": "2026-11-21",
+    "tags": [
+      "CSV",
+      "Datasets"
+    ]
+  },
+  {
+    "id": "DRK-004",
+    "name": "Public security advisories",
+    "category": "Reports",
+    "description": "Search an organization's public site for security advisories and notices.",
+    "query": "site:example.com (security advisory OR security bulletin)",
+    "operator": "site:",
+    "risk": "Informational",
+    "updated": "2026-11-19",
+    "tags": [
+      "Advisories",
+      "Security"
+    ]
+  },
+  {
+    "id": "DRK-005",
+    "name": "Public changelog pages",
+    "category": "Web Assets",
+    "description": "Find public changelog and release-note pages that describe deployed technologies.",
+    "query": "site:example.com (changelog OR release-notes)",
+    "operator": "site:",
+    "risk": "Informational",
+    "updated": "2026-11-16",
+    "tags": [
+      "Changelog",
+      "Technology"
+    ]
+  },
+  {
+    "id": "DRK-006",
+    "name": "Public API documentation",
+    "category": "Web Assets",
+    "description": "Locate intentionally published API documentation and developer references.",
+    "query": "site:example.com (API documentation OR developer docs)",
+    "operator": "site:",
+    "risk": "Informational",
+    "updated": "2026-11-12",
+    "tags": [
+      "API",
+      "Documentation"
+    ]
+  },
+  {
+    "id": "DRK-007",
+    "name": "Public status pages",
+    "category": "Web Assets",
+    "description": "Find public service-status and uptime information.",
+    "query": "site:example.com (status OR uptime)",
+    "operator": "site:",
+    "risk": "Informational",
+    "updated": "2026-11-08",
+    "tags": [
+      "Status",
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "DRK-008",
+    "name": "Public press releases",
+    "category": "Public Pages",
+    "description": "Discover press releases and announcements indexed by search engines.",
+    "query": "site:example.com (press release OR announcement)",
+    "operator": "site:",
+    "risk": "Informational",
+    "updated": "2026-11-04",
+    "tags": [
+      "Press",
+      "Announcements"
+    ]
+  },
+  {
+    "id": "DRK-009",
+    "name": "Public contact pages",
+    "category": "Public Pages",
+    "description": "Find official contact and support pages published for visitors.",
+    "query": "site:example.com (contact OR support)",
+    "operator": "site:",
+    "risk": "Informational",
+    "updated": "2026-10-29",
+    "tags": [
+      "Contact",
+      "Support"
+    ]
+  },
+  {
+    "id": "DRK-010",
+    "name": "Public sitemap references",
+    "category": "Web Assets",
+    "description": "Find indexed references to public sitemap resources.",
+    "query": "site:example.com (sitemap.xml OR sitemap_index.xml)",
+    "operator": "site:",
+    "risk": "Low",
+    "updated": "2026-10-25",
+    "tags": [
+      "Sitemap",
+      "Indexing"
+    ]
+  },
+  {
+    "id": "DRK-011",
+    "name": "Public image assets",
+    "category": "Media",
+    "description": "Discover image files intentionally published on the target's public website.",
+    "query": "site:example.com (filetype:png OR filetype:jpg OR filetype:webp)",
+    "operator": "filetype:",
+    "risk": "Informational",
+    "updated": "2026-10-20",
+    "tags": [
+      "Images",
+      "Assets"
+    ]
+  },
+  {
+    "id": "DRK-012",
+    "name": "Public video resources",
+    "category": "Media",
+    "description": "Find publicly indexed video resources hosted on an organization's domain.",
+    "query": "site:example.com (filetype:mp4 OR filetype:webm)",
+    "operator": "filetype:",
+    "risk": "Informational",
+    "updated": "2026-10-16",
+    "tags": [
+      "Video",
+      "Assets"
+    ]
+  },
+  {
+    "id": "DRK-013",
+    "name": "Public careers pages",
+    "category": "Public Pages",
+    "description": "Locate public careers and recruitment pages for organizational footprint mapping.",
+    "query": "site:example.com (careers OR jobs)",
+    "operator": "site:",
+    "risk": "Informational",
+    "updated": "2026-10-11",
+    "tags": [
+      "Careers",
+      "Organization"
+    ]
+  },
+  {
+    "id": "DRK-014",
+    "name": "Public technology references",
+    "category": "Technology",
+    "description": "Search public pages for references to a technology or product name you specify.",
+    "query": "site:example.com \"technology-name\"",
+    "operator": "site:",
+    "risk": "Low",
+    "updated": "2026-10-06",
+    "tags": [
+      "Technology",
+      "Footprint"
+    ]
+  },
+  {
+    "id": "DRK-015",
+    "name": "Public PDF reports by keyword",
+    "category": "Reports",
+    "description": "Narrow public PDF research to a keyword relevant to an authorized assessment.",
+    "query": "site:example.com filetype:pdf \"annual report\"",
+    "operator": "filetype:",
+    "risk": "Informational",
+    "updated": "2026-10-01",
+    "tags": [
+      "Reports",
+      "PDF"
+    ]
+  }
+]

@@ -31,6 +31,7 @@ import "./CVE.css";
 // import shieldLow from "../../../assets/cve/shield-low.webp";
 // import heroArt from "../../../assets/cve/hero-bug.webp";
 import heroArt from "../../../assets/heroArt.webp";
+import { useLanguage } from "../../../i18n/LanguageContext.jsx";
 
 const PAGE_SIZE = 12;
 
@@ -58,11 +59,11 @@ function normalize(value) {
   return String(value ?? "").toLowerCase().trim();
 }
 
-function formatDate(value) {
+function formatDate(value, locale = "en-GB") {
   if (!value) return "Unknown";
   const date = new Date(`${value}T00:00:00`);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("en-GB", {
+  return date.toLocaleDateString(locale, {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -80,6 +81,8 @@ function getSeverity(record) {
 
 
 function SeverityBadge({ severity }) {
+  const { t } = useLanguage();
+
   return (
     <div className="cve-severity-inline">
       <svg
@@ -116,13 +119,14 @@ function SeverityBadge({ severity }) {
         />
       </svg>
 
-      <span>{severity}</span>
+      <span>{t(severity)}</span>
     </div>
   );
 }
 
 
 function StatCard({ card, value, active, onClick }) {
+  const { t } = useLanguage();
   const { Icon, image, label, description, bg } = card;
 
   return (
@@ -132,7 +136,7 @@ function StatCard({ card, value, active, onClick }) {
       style={bg ? { "--card": bg } : undefined}
       onClick={onClick}
     >
-      <span className="cve-stat-label">{label}</span>
+      <span className="cve-stat-label">{t(label)}</span>
 
       {image ? (
         <img src={image} alt="" className="cve-stat-image" />
@@ -142,7 +146,7 @@ function StatCard({ card, value, active, onClick }) {
         </span>
       )}
 
-      <p>{description}</p>
+      <p>{t(description)}</p>
 
       <span className="cve-stat-bottom">
         <strong>{value.toLocaleString()}</strong>
@@ -154,6 +158,7 @@ function StatCard({ card, value, active, onClick }) {
 }
 
 export default function CVE() {
+  const { language, t } = useLanguage();
   const [search, setSearch] = useState("");
   const [severityFilter, setSeverityFilter] = useState("All");
   const [yearFilter, setYearFilter] = useState("All");
@@ -276,17 +281,16 @@ export default function CVE() {
       {/* HERO with main search */}
       <section className="cve-hero">
         <div className="cve-hero-text">
-          <h1>CVE Explorer</h1>
+          <h1>{t("CVE Explorer")}</h1>
           <p>
-            Search {statistics.total.toLocaleString()} known vulnerabilities by
-            CVE ID, vendor, product or keyword.
+            {t("Search ")}{statistics.total.toLocaleString()}{" "}{t("known vulnerabilities by CVE ID, vendor, product or keyword.")}
           </p>
 
           <div className="cve-hero-search">
             <Search size={20} />
             <input
               type="text"
-              placeholder="Search CVE ID, vendor, product or keyword"
+              placeholder={t("Search CVE ID, vendor, product or keyword")}
               value={search}
               onChange={(event) => updateSearch(event.target.value)}
               onKeyDown={(event) => event.key === "Enter" && scrollToDatabase()}
@@ -295,7 +299,7 @@ export default function CVE() {
               <button
                 className="cve-clear-search"
                 onClick={() => updateSearch("")}
-                aria-label="Clear search"
+                aria-label={t("Clear search")}
               >
                 <X size={16} />
               </button>
@@ -326,12 +330,12 @@ export default function CVE() {
       <section className="cve-database-section" id="cve-database">
         <div className="cve-database-heading">
           <div>
-            <h2>All vulnerabilities</h2>
-            <p>Select a record to see its details, affected versions and references.</p>
+            <h2>{t("All vulnerabilities")}</h2>
+            <p>{t("Select a record to see its details, affected versions and references.")}</p>
           </div>
 
           <div className="cve-result-count">
-            <strong>{filteredRecords.length.toLocaleString()}</strong> results
+            <strong>{filteredRecords.length.toLocaleString()}</strong> {t("results")}
           </div>
         </div>
 
@@ -353,9 +357,9 @@ export default function CVE() {
             className="cve-select"
             value={yearFilter}
             onChange={(event) => updateYear(event.target.value)}
-            aria-label="Publication year"
+            aria-label={t("Publication year")}
           >
-            <option value="All">All years</option>
+            <option value="All">{t("All years")}</option>
             {availableYears.map((year) => (
               <option key={year} value={year}>
                 {year}
@@ -367,19 +371,19 @@ export default function CVE() {
             className="cve-select"
             value={sortBy}
             onChange={(event) => updateSort(event.target.value)}
-            aria-label="Sort by"
+            aria-label={t("Sort by")}
           >
-            <option value="cvss-desc">Highest CVSS</option>
-            <option value="cvss-asc">Lowest CVSS</option>
-            <option value="severity">Severity</option>
-            <option value="date-desc">Newest first</option>
-            <option value="date-asc">Oldest first</option>
+            <option value="cvss-desc">{t("Highest CVSS")}</option>
+            <option value="cvss-asc">{t("Lowest CVSS")}</option>
+            <option value="severity">{t("Severity")}</option>
+            <option value="date-desc">{t("Newest first")}</option>
+            <option value="date-asc">{t("Oldest first")}</option>
           </select>
 
           {hasActiveFilters && (
             <button className="cve-reset-button" onClick={resetFilters}>
               <RotateCcw size={14} />
-              Reset
+              {t("Reset")}
             </button>
           )}
         </div>
@@ -389,12 +393,12 @@ export default function CVE() {
           <table className="cve-table">
             <thead>
               <tr>
-                <th>Vulnerability</th>
-                <th>Severity</th>
+                <th>{t("Vulnerability")}</th>
+                <th>{t("Severity")}</th>
                 <th>CVSS</th>
-                <th>Affected product</th>
-                <th>Category</th>
-                <th>Published</th>
+                <th>{t("Affected product")}</th>
+                <th>{t("Category")}</th>
+                <th>{t("Published")}</th>
                 <th></th>
               </tr>
             </thead>
@@ -410,7 +414,7 @@ export default function CVE() {
                     <div className="cve-id-cell">
                       <strong>{record.id}</strong>
                       <span title={record.title}>
-                        {record.title || "No title available"}
+                        {record.title || t("No title available")}
                       </span>
                     </div>
                   </td>
@@ -443,17 +447,17 @@ export default function CVE() {
                       <span>
                         {record.product && record.product !== "Unknown"
                           ? record.product
-                          : "Not identified"}
+                          : t("Not identified")}
                       </span>
                     </div>
                   </td>
 
                   <td>
-                    <span className="cve-category">{record.category || "Other"}</span>
+                    <span className="cve-category">{record.category || t("Other")}</span>
                   </td>
 
                   <td>
-                    <div className="cve-date-cell">{formatDate(record.published)}</div>
+                    <div className="cve-date-cell">{formatDate(record.published, language === "ru" ? "ru-RU" : "en-GB")}</div>
                   </td>
 
                   <td>
@@ -463,7 +467,7 @@ export default function CVE() {
                         event.stopPropagation();
                         setSelectedCVE(record);
                       }}
-                      aria-label={`View ${record.id}`}
+                      aria-label={`${t("View")} ${record.id}`}
                     >
                       <ChevronRight size={18} />
                     </button>
@@ -478,9 +482,9 @@ export default function CVE() {
               <div className="cve-empty-icon">
                 <Search size={26} />
               </div>
-              <h3>No vulnerabilities found</h3>
-              <p>Try different search terms or remove some filters.</p>
-              <button onClick={resetFilters}>Clear filters</button>
+              <h3>{t("No vulnerabilities found")}</h3>
+              <p>{t("Try different search terms or remove some filters.")}</p>
+              <button onClick={resetFilters}>{t("Clear filters")}</button>
             </div>
           )}
         </div>
@@ -489,10 +493,10 @@ export default function CVE() {
         {filteredRecords.length > 0 && (
           <div className="cve-pagination">
             <span>
-              Showing <strong>{(safePage - 1) * PAGE_SIZE + 1}</strong>
+              {t("Showing")} <strong>{(safePage - 1) * PAGE_SIZE + 1}</strong>
               {" – "}
               <strong>{Math.min(safePage * PAGE_SIZE, filteredRecords.length)}</strong>
-              {" of "}
+              {` ${t("of")} `}
               <strong>{filteredRecords.length.toLocaleString()}</strong>
             </span>
 
@@ -500,19 +504,19 @@ export default function CVE() {
               <button
                 disabled={safePage === 1}
                 onClick={() => setCurrentPage(safePage - 1)}
-                aria-label="Previous page"
+                aria-label={t("Previous page")}
               >
                 <ChevronLeft size={18} />
               </button>
 
               <span>
-                Page <strong>{safePage}</strong> of <strong>{totalPages}</strong>
+                {t("Page")} <strong>{safePage}</strong> {t("of")} <strong>{totalPages}</strong>
               </span>
 
               <button
                 disabled={safePage >= totalPages}
                 onClick={() => setCurrentPage(safePage + 1)}
-                aria-label="Next page"
+                aria-label={t("Next page")}
               >
                 <ChevronRight size={18} />
               </button>
@@ -532,14 +536,14 @@ export default function CVE() {
           <aside className="cve-details-panel">
             <div className="cve-details-header">
               <div>
-                <span>Vulnerability details</span>
+                <span>{t("Vulnerability details")}</span>
                 <h2>{selectedCVE.id}</h2>
               </div>
 
               <button
                 className="cve-details-close"
                 onClick={() => setSelectedCVE(null)}
-                aria-label="Close details"
+                aria-label={t("Close details")}
               >
                 <X size={19} />
               </button>
@@ -550,7 +554,7 @@ export default function CVE() {
                 <SeverityBadge severity={selectedCVE.severity} />
 
                 <div className="cve-details-score">
-                  <span>CVSS score</span>
+                  <span>{t("CVSS score")}</span>
                   <strong>
                     {Number.isFinite(Number(selectedCVE.cvss))
                       ? Number(selectedCVE.cvss).toFixed(1)
@@ -560,39 +564,39 @@ export default function CVE() {
               </div>
 
               <div className="cve-details-block">
-                <h3>Description</h3>
+                <h3>{t("Description")}</h3>
                 <p>
                   {selectedCVE.description ||
                     selectedCVE.title ||
-                    "No description is available for this record."}
+                    t("No description is available for this record.")}
                 </p>
               </div>
 
               <div className="cve-details-block">
-                <h3>Information</h3>
+                <h3>{t("Information")}</h3>
 
                 <div className="cve-information-grid">
                   <div>
-                    <span>Vendor</span>
+                    <span>{t("Vendor")}</span>
                     <strong>{selectedCVE.vendor || "Unknown"}</strong>
                   </div>
                   <div>
-                    <span>Product</span>
+                    <span>{t("Product")}</span>
                     <strong>{selectedCVE.product || "Unknown"}</strong>
                   </div>
                   <div>
                     <span>Category</span>
-                    <strong>{selectedCVE.category || "Other"}</strong>
+                    <strong>{selectedCVE.category || t("Other")}</strong>
                   </div>
                   <div>
-                    <span>Published</span>
-                    <strong>{formatDate(selectedCVE.published)}</strong>
+                    <span>{t("Published")}</span>
+                    <strong>{formatDate(selectedCVE.published, language === "ru" ? "ru-RU" : "en-GB")}</strong>
                   </div>
                 </div>
               </div>
 
               <div className="cve-details-block">
-                <h3>Affected versions</h3>
+                <h3>{t("Affected versions")}</h3>
 
                 {selectedCVE.affectedVersions?.length > 0 ? (
                   <div className="cve-version-list">
@@ -602,13 +606,13 @@ export default function CVE() {
                   </div>
                 ) : (
                   <p className="cve-muted-message">
-                    No affected-version information was extracted for this record.
+                    {t("No affected-version information was extracted for this record.")}
                   </p>
                 )}
               </div>
 
               <div className="cve-details-block">
-                <h3>References</h3>
+                <h3>{t("References")}</h3>
 
                 {selectedCVE.references?.length > 0 ? (
                   <div className="cve-reference-list">
@@ -625,15 +629,14 @@ export default function CVE() {
                     ))}
                   </div>
                 ) : (
-                  <p className="cve-muted-message">No references available.</p>
+                  <p className="cve-muted-message">{t("No references available.")}</p>
                 )}
               </div>
 
               <div className="cve-details-note">
                 <Info size={18} />
                 <p>
-                  This record comes from the locally imported CVE dataset. No
-                  asset assessment or vulnerability detection has been performed.
+                  {t("This record comes from the locally imported CVE dataset. No asset assessment or vulnerability detection has been performed.")}
                 </p>
               </div>
             </div>

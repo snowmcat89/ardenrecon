@@ -1,7 +1,8 @@
 import "@fontsource-variable/inter";
-// src/Components/LocationNotice.jsx
 import { useState, useEffect, useLayoutEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './LocationNotice.css';
+import { useLanguage } from "../../i18n/LanguageContext.jsx";
 
 function LocationNotice({
   getAnchor,
@@ -12,26 +13,26 @@ function LocationNotice({
 }) {
   const [visible, setVisible] = useState(false);
   const [pos, setPos] = useState(null);
+  const navigate = useNavigate();
+  const { t } = useLanguage();
 
-  // show after delay, unless dismissed before
   useEffect(() => {
-    let dismissed = false;
+    if (window.localStorage.getItem(storageKey) === 'true') return undefined;
     const t = setTimeout(() => setVisible(true), delay);
     return () => clearTimeout(t);
   }, [storageKey, delay]);
 
-  // measure the anchor relative to the header
   useLayoutEffect(() => {
     if (!visible) return;
     const place = () => {
-      const a = getAnchor();
-      const hdr = a?.closest('.hdr');
-      if (!a || !hdr) return;
-      const r = a.getBoundingClientRect();
-      const h = hdr.getBoundingClientRect();
+      const anchor = getAnchor();
+      const header = anchor?.closest('.site-header');
+      if (!anchor || !header) return;
+      const anchorRect = anchor.getBoundingClientRect();
+      const headerRect = header.getBoundingClientRect();
       setPos({
-        left: r.left - h.left + r.width / 2 - 35, // 35 = arrow offset (28 + 7)
-        top: r.bottom - h.top + 12,
+        left: anchorRect.left - headerRect.left + anchorRect.width / 2 - 35,
+        top: anchorRect.bottom - headerRect.top + 12,
       });
     };
     place();
@@ -41,19 +42,19 @@ function LocationNotice({
 
   const handleClose = () => {
     setVisible(false);
-    try { localStorage.setItem(storageKey, 'true'); } catch {}
+    window.localStorage.setItem(storageKey, 'true');
   };
 
   if (!visible || !pos) return null;
 
   return (
-    <div className="notice-card" style={{ left: pos.left, top: pos.top }} role="region" aria-label="Notification">
-      <button className="notice-close" onClick={handleClose} aria-label="Close notification">✕</button>
+    <div className="notice-card" style={{ left: pos.left, top: pos.top }} role="region" aria-label={t("Notification")}>
+      <button className="notice-close" onClick={handleClose} aria-label={t("Close notification")}>✕</button>
       <h3 className="notice-title">{title}</h3>
       <p className="notice-text">{text}</p>
       <div className="notice-actions">
-        <button className="btn-primary" onClick={handleClose}>Got it</button>
-        <button className="btn-secondary">Settings</button>
+        <button type="button" className="btn-primary" onClick={handleClose}>{t("Got it")}</button>
+        <button type="button" className="btn-secondary" onClick={() => { handleClose(); navigate('/settings'); }}>{t("Settings")}</button>
       </div>
     </div>
   );
